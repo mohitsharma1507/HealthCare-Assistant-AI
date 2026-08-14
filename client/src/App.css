@@ -1,0 +1,652 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: #f4f7fb;
+  color: #172033;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+.app-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e8f7f4;
+  border-radius: 14px;
+
+  font-size: 25px;
+}
+
+.brand h1 {
+  font-size: 22px;
+  margin-bottom: 3px;
+}
+
+.brand p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.connection.connected {
+  background: #e9f9f1;
+  color: #16805c;
+}
+
+.connection.disconnected {
+  background: #fff0f0;
+  color: #d64545;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #d64545;
+}
+
+.connection .status-dot {
+  background: #22b573;
+}
+
+.status-dot.green {
+  background: #22b573;
+}
+
+.status-dot.red {
+  background: #e94b4b;
+}
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome-card {
+  background: white;
+
+  border-radius: 24px;
+
+  padding: 70px 40px;
+
+  text-align: center;
+
+  box-shadow:
+    0 10px 35px rgba(30, 50, 80, 0.08);
+}
+
+.welcome-icon {
+  width: 90px;
+  height: 90px;
+
+  margin: 0 auto 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e8f7f4;
+
+  border-radius: 50%;
+
+  font-size: 40px;
+}
+
+.welcome-card h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.welcome-card > p {
+  max-width: 520px;
+  margin: 0 auto 30px;
+
+  color: #718096;
+  line-height: 1.7;
+}
+
+.start-call-btn {
+  border: none;
+
+  padding: 15px 26px;
+
+  border-radius: 12px;
+
+  background: #167c6b;
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.start-call-btn:hover {
+  background: #126658;
+  transform: translateY(-2px);
+}
+
+.start-call-btn span {
+  margin-right: 8px;
+}
+
+.privacy-note {
+  margin-top: 22px;
+
+  color: #8a95a5;
+
+  font-size: 12px;
+}
+
+/* =========================
+   CALL STATUS
+========================= */
+
+.call-status {
+  display: flex;
+  gap: 12px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 18px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 13px;
+
+  background: white;
+
+  border-radius: 20px;
+
+  color: #5f6b7a;
+
+  font-size: 13px;
+
+  box-shadow:
+    0 3px 12px rgba(30, 50, 80, 0.05);
+}
+
+.recording-status {
+  color: #d64545;
+}
+
+.ai-speaking {
+  color: #167c6b;
+}
+
+.sound-wave {
+  animation: bounce 0.8s infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.25);
+  }
+}
+
+/* =========================
+   AI MESSAGE
+========================= */
+
+.ai-card,
+.user-card {
+  display: flex;
+  gap: 14px;
+
+  padding: 20px;
+
+  margin-bottom: 14px;
+
+  border-radius: 18px;
+}
+
+.ai-card {
+  background: #eaf8f5;
+  border: 1px solid #d7eee9;
+}
+
+.user-card {
+  background: white;
+
+  border: 1px solid #e8edf3;
+}
+
+.ai-avatar,
+.user-avatar {
+  width: 42px;
+  height: 42px;
+
+  min-width: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 20px;
+}
+
+.ai-avatar {
+  background: #d5f0eb;
+}
+
+.user-avatar {
+  background: #edf1f6;
+}
+
+.ai-content,
+.user-content {
+  flex: 1;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 8px;
+}
+
+.message-header strong {
+  font-size: 14px;
+}
+
+.ai-content p,
+.user-content p {
+  color: #536174;
+  line-height: 1.6;
+}
+
+.speaking-badge {
+  font-size: 11px;
+
+  padding: 4px 8px;
+
+  border-radius: 10px;
+
+  background: #ccefe8;
+
+  color: #167c6b;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 25px 0;
+}
+
+.voice-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border: none;
+
+  padding: 14px 22px;
+
+  border-radius: 12px;
+
+  background: #167c6b;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.voice-btn:hover {
+  background: #126658;
+  transform: translateY(-1px);
+}
+
+.voice-btn.recording {
+  background: #d94b4b;
+}
+
+.mic-icon {
+  font-size: 18px;
+}
+
+.pulse {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.end-call-btn {
+  padding: 14px 20px;
+
+  border: 1px solid #e0e5eb;
+
+  border-radius: 12px;
+
+  background: white;
+
+  color: #d64545;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.end-call-btn:hover {
+  background: #fff4f4;
+}
+
+/* =========================
+   REPORT LOADING
+========================= */
+
+.report-loading {
+  background: white;
+
+  padding: 35px;
+
+  border-radius: 18px;
+
+  text-align: center;
+
+  margin-top: 25px;
+}
+
+.loader {
+  width: 35px;
+  height: 35px;
+
+  margin: 0 auto 15px;
+
+  border: 4px solid #e1eeee;
+  border-top-color: #167c6b;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.report-loading h3 {
+  margin-bottom: 7px;
+}
+
+.report-loading p {
+  color: #718096;
+  font-size: 14px;
+}
+
+/* =========================
+   HEALTH REPORT
+========================= */
+
+.report-card {
+  background: white;
+
+  margin-top: 30px;
+
+  padding: 28px;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 30px rgba(30, 50, 80, 0.07);
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+.report-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e8f7f4;
+
+  border-radius: 12px;
+
+  font-size: 23px;
+}
+
+.report-header h2 {
+  font-size: 20px;
+}
+
+.report-header p {
+  color: #8a95a5;
+
+  font-size: 13px;
+
+  margin-top: 4px;
+}
+
+.report-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 15px;
+
+  margin-top: 22px;
+}
+
+.report-item {
+  padding: 15px;
+
+  background: #f7f9fb;
+
+  border-radius: 12px;
+}
+
+.report-item span {
+  display: block;
+
+  color: #7a8697;
+
+  font-size: 12px;
+
+  margin-bottom: 6px;
+}
+
+.report-item strong {
+  font-size: 14px;
+}
+
+.report-section {
+  margin-top: 24px;
+}
+
+.report-section h3 {
+  font-size: 15px;
+
+  margin-bottom: 10px;
+}
+
+.report-section p,
+.report-section li {
+  color: #536174;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+.report-section ul {
+  padding-left: 20px;
+}
+
+.medical-note {
+  margin-top: 25px;
+
+  padding: 13px;
+
+  background: #fff8e8;
+
+  color: #856404;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+
+  margin-top: 30px;
+
+  color: #98a2b1;
+
+  font-size: 12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 12px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .connection {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+
+  .welcome-card {
+    padding: 45px 22px;
+  }
+
+  .welcome-card h2 {
+    font-size: 24px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .voice-btn,
+  .end-call-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-card {
+    padding: 20px;
+  }
+}
