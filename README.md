@@ -214,31 +214,33 @@ npm installed
 A modern browser
 Required API keys (Sarvam AI, Groq)
 
-### 1. Clone Repository
+# 1. ***Clone Repository***
 
-\`\`\`bash
+
 git clone https://github.com/mohitsharma1507/HealthCare-Assistant-AI.git
+
 cd HealthCare-Assistant-AI
-\`\`\`
 
-### 2. Install Backend Dependencies
 
-\`\`\`bash
+# 2. ***Install Backend Dependencies***
+
+
 cd server
 npm install
-\`\`\`
 
-### 3. Install Frontend Dependencies
 
-\`\`\`bash
+# 3. ***Install Frontend Dependencies***
+
+
 cd client
 npm install
-\`\`\`
 
 ## Environment Variables
 
 PORT=3000
+
 SARVAM_API_KEY=your_sarvam_api_key
+
 GROQ_API_KEY=your_groq_api_key
 
 ## License
